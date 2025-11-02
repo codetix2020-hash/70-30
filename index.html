@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeTix Web Generator - Crea sitios web en minutos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ================================
+           CODETIX WEB GENERATOR - STYLES (mejorado)
+           ================================ */
+
+        /* Reset y variables */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            /* Colores principales */
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+
+            /* Grises */
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+
+            /* Espaciados */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 0.75rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+
+            /* Border radius */
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+
+            /* Sombras */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+
+            /* Transiciones */
+            --transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-800);
+            background: var(--gray-50);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--spacing-lg); }
+
+        /* ================================
+           HEADER
+           ================================ */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #fff; padding: var(--spacing-2xl) 0; text-align: center; box-shadow: var(--shadow-lg);
+        }
+        .logo { display: flex; align-items: center; justify-content: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); }
+        .logo-icon { font-size: 2.5rem; }
+        .logo-text { font-family: 'Poppins', sans-serif; font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+        .tagline { font-size: 1.125rem; opacity: 0.95; font-weight: 500; }
+
+        /* ================================
+           MAIN CONTENT
+           ================================ */
+        .main-content { padding: var(--spacing-2xl) 0; }
+
+        /* ================================
+           FORM SECTIONS
+           ================================ */
+        .form-section { background: #fff; border-radius: var(--radius-xl); padding: var(--spacing-2xl); margin-bottom: var(--spacing-xl); box-shadow: var(--shadow-md); border: 1px solid var(--gray-200); }
+        .section-header { margin-bottom: var(--spacing-xl); padding-bottom: var(--spacing-lg); border-bottom: 2px solid var(--gray-100); }
+        .section-header h2 { font-family: 'Poppins', sans-serif; font-size: 1.75rem; font-weight: 700; color: var(--gray-900); margin-bottom: var(--spacing-xs); }
+        .section-description { color: var(--gray-600); font-size: 1rem; }
+
+        /* ================================
+           FORM ELEMENTS
+           ================================ */
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--spacing-lg); margin-bottom: var(--spacing-xl); }
+        .form-group { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-group label { font-weight: 600; color: var(--gray-700); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.025em; }
+        .helper-text { font-size: 0.875rem; color: var(--gray-500); margin-bottom: var(--spacing-sm); }
+        input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+            width: 100%; padding: 0.75rem 1rem; border: 2px solid var(--gray-200); border-radius: var(--radius-md); font-size: 1rem; font-family: inherit; transition: var(--transition); background: #fff;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+        input::placeholder { color: var(--gray-400); }
+        select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 9L1 4h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+        .input-with-button { display: flex; gap: var(--spacing-xs); }
+        .input-with-button input { flex: 1; }
+
+        /* ================================
+           BUTTONS
+           ================================ */
+        button { font-family: inherit; cursor: pointer; border: none; transition: var(--transition); font-weight: 600; border-radius: var(--radius-md); }
+        .ai-suggest-btn { padding: 0.75rem 1rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; font-size: 0.875rem; white-space: nowrap; box-shadow: var(--shadow-sm); }
+        .ai-suggest-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .secondary-btn { padding: 0.75rem 1.5rem; background: var(--gray-100); color: var(--gray-700); border: 2px solid var(--gray-200); }
+        .secondary-btn:hover { background: var(--gray-200); border-color: var(--gray-300); }
+        .primary-btn { padding: 1rem 2rem; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: #fff; font-size: 1.125rem; box-shadow: var(--shadow-lg); }
+        .primary-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-xl); }
+        .generate-btn { width: 100%; padding: 1.25rem 2rem; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; font-size: 1.25rem; font-weight: 700; border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); margin-top: var(--spacing-xl); }
+        .generate-btn:hover { transform: translateY(-3px); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+        .button-group { display: flex; gap: var(--spacing-sm); margin-top: var(--spacing-sm); }
+        .button--loading { pointer-events: none; opacity: .7; }
+        .button--loading::after { content: '…'; margin-left: .5rem; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: .3; } }
+
+        /* ================================
+           SERVICIOS
+           ================================ */
+        #servicesContainer { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+        .service-item { display: flex; gap: var(--spacing-xs); }
+        .service-input { flex: 1; }
+        .remove-service-btn { padding: 0.75rem 1rem; background: var(--danger); color: #fff; border-radius: var(--radius-md); font-weight: 600; }
+        .remove-service-btn:hover { background: #dc2626; }
+
+        /* ================================
+           RADIO GROUPS (accesible)
+           ================================ */
+        .radio-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--spacing-md); }
+        .radio-card { position: relative; cursor: pointer; }
+        .radio-card input[type="radio"] { position: absolute; opacity: 0; }
+        .radio-content { display: flex; flex-direction: column; align-items: center; padding: var(--spacing-lg); border: 2px solid var(--gray-200); border-radius: var(--radius-lg); background: #fff; transition: var(--transition); text-align: center; }
+        .radio-card input:checked + .radio-content { border-color: var(--primary); background: rgba(99, 102, 241, 0.05); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+        .radio-icon { font-size: 2rem; margin-bottom: var(--spacing-xs); }
+        .radio-label { font-weight: 700; color: var(--gray-800); margin-bottom: 0.25rem; }
+        .radio-description { font-size: 0.75rem; color: var(--gray-500); }
+
+        /* ================================
+           COLOR PALETTES
+           ================================ */
+        .color-palettes { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--spacing-md); margin-bottom: var(--spacing-xl); }
+        .palette-card { cursor: pointer; padding: var(--spacing-md); border: 2px solid var(--gray-200); border-radius: var(--radius-lg); transition: var(--transition); background: #fff; }
+        .palette-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .palette-card.active { border-color: var(--primary); background: rgba(99, 102, 241, 0.05); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+        .palette-preview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: var(--spacing-xs); height: 60px; border-radius: var(--radius-md); overflow: hidden; }
+        .palette-preview span { display: block; width: 100%; height: 100%; }
+        .palette-name { text-align: center; font-weight: 600; font-size: 0.875rem; color: var(--gray-700); }
+        .custom-colors { margin-top: var(--spacing-xl); padding: var(--spacing-lg); background: var(--gray-50); border-radius: var(--radius-lg); border: 2px dashed var(--gray-300); }
+        .custom-colors h4 { margin-bottom: var(--spacing-md); color: var(--gray-700); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .color-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--spacing-md); }
+        .color-input-group { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+        .color-input-group label { font-size: 0.75rem; font-weight: 600; color: var(--gray-600); }
+        input[type="color"] { width: 100%; height: 50px; border: 2px solid var(--gray-200); border-radius: var(--radius-md); cursor: pointer; padding: 4px; }
+        .color-input-group input[type="text"] { font-family: 'Courier New', monospace; font-size: 0.875rem; text-align: center; padding: 0.5rem; }
+
+        /* ================================
+           TYPOGRAPHY
+           ================================ */
+        .typography-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg); margin-bottom: var(--spacing-lg); }
+        .typography-preview { margin-top: var(--spacing-lg); padding: var(--spacing-xl); background: var(--gray-50); border-radius: var(--radius-lg); border: 2px solid var(--gray-200); }
+        .preview-title { font-size: 2rem; font-weight: 700; margin-bottom: var(--spacing-md); color: var(--gray-900); }
+        .preview-body { font-size: 1rem; line-height: 1.6; color: var(--gray-700); }
+
+        /* ================================
+           STYLE CARDS
+           ================================ */
+        .style-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-lg); }
+        .style-card { position: relative; cursor: pointer; }
+        .style-card input[type="radio"] { position: absolute; opacity: 0; }
+        .style-content { padding: var(--spacing-lg); border: 2px solid var(--gray-200); border-radius: var(--radius-lg); background: #fff; transition: var(--transition); height: 100%; }
+        .style-card input:checked + .style-content { border-color: var(--primary); background: rgba(99, 102, 241, 0.05); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+        .style-content:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .style-icon { font-size: 2.5rem; margin-bottom: var(--spacing-sm); }
+        .style-content h4 { font-size: 1.125rem; font-weight: 700; margin-bottom: var(--spacing-sm); color: var(--gray-800); }
+        .style-content ul { list-style: none; padding: 0; }
+        .style-content li { font-size: 0.875rem; color: var(--gray-600); padding: 0.25rem 0; padding-left: 1.25rem; position: relative; }
+        .style-content li:before { content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 700; }
+
+        /* ================================
+           HERO LAYOUTS
+           ================================ */
+        .hero-layouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--spacing-md); }
+        .hero-card { position: relative; cursor: pointer; }
+        .hero-card input[type="radio"] { position: absolute; opacity: 0; }
+        .hero-preview { padding: var(--spacing-md); border: 2px solid var(--gray-200); border-radius: var(--radius-lg); background: #fff; transition: var(--transition); }
+        .hero-card input:checked + .hero-preview { border-color: var(--primary); background: rgba(99, 102, 241, 0.05); }
+        .hero-card:hover .hero-preview { border-color: var(--primary); transform: translateY(-2px); }
+        .hero-mockup { height: 120px; background: var(--gray-100); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .hero-text { background: var(--primary); color: #fff; padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 700; }
+        .hero-mockup.split { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+        .hero-mockup.split .hero-image { background: var(--gray-300); }
+        .hero-mockup.diagonal .hero-text { position: absolute; top: var(--spacing-md); left: var(--spacing-md); }
+        .hero-mockup.diagonal::after { content: ""; position: absolute; bottom: 0; right: 0; width: 80%; height: 80%; background: var(--gray-300); transform: skewY(-3deg); }
+        .hero-mockup.fullwidth .hero-text { width: 60%; }
+        .hero-mockup.overlay::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.5)); }
+        .hero-mockup.overlay .hero-text { position: relative; z-index: 1; }
+        .hero-mockup.video { background: var(--gray-800); }
+        .hero-mockup.video .hero-text { background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); }
+        .hero-card p { text-align: center; margin-top: var(--spacing-xs); font-size: 0.875rem; font-weight: 600; color: var(--gray-700); }
+
+        /* ================================
+           SERVICE LAYOUTS
+           ================================ */
+        .service-layouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--spacing-md); }
+        .layout-card { position: relative; cursor: pointer; }
+        .layout-card input[type="radio"] { position: absolute; opacity: 0; }
+        .layout-preview { padding: var(--spacing-md); border: 2px solid var(--gray-200); border-radius: var(--radius-lg); background: #fff; transition: var(--transition); }
+        .layout-card input:checked + .layout-preview { border-color: var(--primary); background: rgba(99, 102, 241, 0.05); }
+        .layout-card:hover .layout-preview { border-color: var(--primary); }
+        .layout-mockup { height: 100px; display: flex; gap: 4px; }
+        .layout-mockup div { background: var(--gray-300); border-radius: var(--radius-sm); }
+        .layout-mockup.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .layout-mockup.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); }
+        .layout-mockup.lista { flex-direction: column; }
+        .layout-mockup.carrusel { position: relative; }
+        .layout-mockup.carrusel::before, .layout-mockup.carrusel::after { content: "‹"; position: absolute; top: 50%; transform: translateY(-50%); font-size: 1.5rem; color: var(--gray-500); font-weight: 700; }
+        .layout-mockup.carrusel::before { left: 4px; }
+        .layout-mockup.carrusel::after { content: "›"; right: 4px; }
+        .layout-mockup.cards div { height: 80px; }
+        .layout-mockup.masonry { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: 1fr 0.6fr; }
+        .layout-mockup.masonry div:first-child { grid-row: 1 / 3; }
+        .layout-card p { text-align: center; margin-top: var(--spacing-xs); font-size: 0.875rem; font-weight: 600; color: var(--gray-700); }
+
+        /* ================================
+           SECTIONS CHECKLIST
+           ================================ */
+        .sections-checklist { display: grid; gap: var(--spacing-xl); }
+        .section-category h4 { font-size: 1rem; font-weight: 700; color: var(--gray-800); margin-bottom: var(--spacing-md); text-transform: uppercase; letter-spacing: 0.05em; }
+        .checkbox-item { display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-md); border: 2px solid var(--gray-200); border-radius: var(--radius-md); margin-bottom: var(--spacing-sm); cursor: pointer; transition: var(--transition); background: #fff; }
+        .checkbox-item:hover { border-color: var(--primary); background: rgba(99, 102, 241, 0.02); }
+        .checkbox-item.disabled { opacity: 0.6; cursor: not-allowed; background: var(--gray-50); }
+        .checkbox-item input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: var(--primary); }
+        .checkbox-item span { font-size: 0.9375rem; color: var(--gray-700); }
+        .checkbox-item input:checked + span { font-weight: 600; color: var(--primary); }
+
+        /* ================================
+           RESULT SECTION
+           ================================ */
+        .result-section { margin-top: var(--spacing-2xl); animation: fadeIn 0.5s ease; }
+        .result-header { text-align: center; margin-bottom: var(--spacing-2xl); padding: var(--spacing-xl); background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; border-radius: var(--radius-xl); }
+        .result-header h2 { font-family: 'Poppins', sans-serif; font-size: 2rem; font-weight: 700; margin-bottom: var(--spacing-sm); }
+        .result-header p { font-size: 1.125rem; opacity: 0.95; }
+        .prompt-card { background: #fff; border-radius: var(--radius-xl); padding: var(--spacing-xl); margin-bottom: var(--spacing-xl); box-shadow: var(--shadow-lg); border: 2px solid var(--gray-200); }
+        .prompt-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg); padding-bottom: var(--spacing-md); border-bottom: 2px solid var(--gray-100); flex-wrap: wrap; gap: var(--spacing-md); }
+        .prompt-header h3 { font-family: 'Poppins', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--gray-900); }
+        .prompt-actions { display: flex; gap: var(--spacing-sm); }
+        .copy-btn, .download-btn { padding: 0.625rem 1.25rem; font-size: 0.875rem; border-radius: var(--radius-md); font-weight: 600; }
+        .copy-btn { background: var(--primary); color: #fff; }
+        .copy-btn:hover { background: var(--primary-dark); }
+        .copy-btn.copied { background: var(--success); }
+        .download-btn { background: var(--gray-100); color: var(--gray-700); border: 2px solid var(--gray-300); }
+        .download-btn:hover { background: var(--gray-200); }
+        .prompt-content { background: var(--gray-50); border-radius: var(--radius-md); padding: var(--spacing-lg); border: 1px solid var(--gray-200); }
+        .prompt-content pre { font-family: 'Courier New', monospace; font-size: 0.875rem; line-height: 1.6; color: var(--gray-800); white-space: pre-wrap; word-wrap: break-word; margin: 0; }
+        .result-actions { display: flex; gap: var(--spacing-md); justify-content: center; margin-top: var(--spacing-2xl); flex-wrap: wrap; }
+
+        /* ================================
+           FOOTER
+           ================================ */
+        .footer { background: var(--gray-900); color: #fff; text-align: center; padding: var(--spacing-xl); margin-top: var(--spacing-2xl); }
+        .footer p { margin: 0; opacity: 0.9; }
+
+        /* ================================
+           RESPONSIVE
+           ================================ */
+        @media (max-width: 768px) {
+            .logo-text { font-size: 1.5rem; }
+            .tagline { font-size: 1rem; }
+            .form-section { padding: var(--spacing-lg); }
+            .section-header h2 { font-size: 1.5rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .radio-group { grid-template-columns: repeat(2, 1fr); }
+            .color-palettes { grid-template-columns: repeat(2, 1fr); }
+            .style-cards { grid-template-columns: 1fr; }
+            .hero-layouts, .service-layouts { grid-template-columns: repeat(2, 1fr); }
+            .prompt-header { flex-direction: column; align-items: flex-start; }
+            .prompt-actions { width: 100%; }
+            .copy-btn, .download-btn { flex: 1; }
+            .result-actions { flex-direction: column; }
+            .result-actions button { width: 100%; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 var(--spacing-md); }
+            .radio-group { grid-template-columns: 1fr; }
+            .hero-layouts, .service-layouts { grid-template-columns: 1fr; }
+        }
+
+        /* ================================
+           ANIMATIONS + UTILITIES
+           ================================ */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden { display: none !important; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+        /* ================================
+           TOAST (sustituye alert)
+           ================================ */
+        .toast { position: fixed; right: 16px; bottom: 16px; max-width: 320px; padding: 12px 14px; border-radius: 10px; background: #111827; color: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.2); opacity: 0; transform: translateY(8px); transition: .25s; z-index: 9999; }
+        .toast.show { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo" role="img" aria-label="CodeTix Generator logo">
+                <span class="logo-icon" aria-hidden="true">🚀</span>
+                <span class="logo-text">CodeTix Generator</span>
+            </div>
+            <p class="tagline">Crea sitios web listos para vender en 5 minutos</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <form id="webGeneratorForm" class="generator-form" novalidate>
+                <!-- PASO 1: INFORMACIÓN DEL NEGOCIO -->
+                <section class="form-section" aria-labelledby="step1-title">
+                    <div class="section-header">
+                        <h2 id="step1-title">📋 Paso 1: Información del Negocio</h2>
+                        <p class="section-description">Cuéntanos sobre tu cliente</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="businessName">Nombre del negocio *</label>
+                            <div class="input-with-button">
+                                <input type="text" id="businessName" placeholder="Ej: BarberKing" required autocomplete="organization" />
+                                <button type="button" class="ai-suggest-btn" data-field="businessName">💡 Sugerir</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sector">Sector *</label>
+                            <select id="sector" required aria-required="true">
+                                <option value="">Selecciona un sector...</option>
+                                <option value="barberia">🪒 Barbería</option>
+                                <option value="gimnasio">💪 Gimnasio</option>
+                                <option value="salon">💅 Salón de belleza</option>
+                                <option value="restaurante">🍽️ Restaurante</option>
+                                <option value="cafeteria">☕ Cafetería</option>
+                                <option value="inmobiliaria">🏠 Inmobiliaria</option>
+                                <option value="estudio">🎨 Estudio creativo</option>
+                                <option value="yoga">🧘 Centro de yoga</option>
+                                <option value="mascotas">🐕 Servicios para mascotas</option>
+                                <option value="personalizado">✨ Personalizado</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Ubicación *</label>
+                            <input type="text" id="location" placeholder="Ej: Barcelona, Eixample" required autocomplete="address-level2" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="targetAudience">Público objetivo *</label>
+                            <div class="input-with-button">
+                                <input type="text" id="targetAudience" placeholder="Ej: Hombres 25-45 años, profesionales" required />
+                                <button type="button" class="ai-suggest-btn" data-field="targetAudience">💡 Sugerir</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="tagline">Eslogan / Tagline</label>
+                            <div class="input-with-button">
+                                <input type="text" id="tagline" placeholder="Ej: Donde el estilo clásico encuentra la modernidad" />
+                                <button type="button" class="ai-suggest-btn" data-field="tagline">💡 Sugerir</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Servicios -->
+                    <div class="form-group">
+                        <label>Servicios principales *</label>
+                        <div id="servicesContainer">
+                            <div class="service-item">
+                                <input type="text" class="service-input" placeholder="Ej: Corte clásico" required />
+                                <button type="button" class="remove-service-btn" style="display:none;" aria-label="Eliminar servicio">✕</button>
+                            </div>
+                        </div>
+                        <div class="button-group">
+                            <button type="button" id="addServiceBtn" class="secondary-btn">+ Añadir servicio</button>
+                            <button type="button" class="ai-suggest-btn" data-field="services">💡 Sugerir servicios</button>
+                        </div>
+                    </div>
+
+                    <!-- Tono de voz -->
+                    <div class="form-group" role="radiogroup" aria-label="Tono de voz">
+                        <label>Tono de voz</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="tone" value="profesional" checked />
+                                <span class="radio-content" role="radio" aria-checked="true" tabindex="0">
+                                    <span class="radio-icon" aria-hidden="true">💼</span>
+                                    <span class="radio-label">Profesional</span>
+                                    <span class="radio-description">Formal y confiable</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="tone" value="casual" />
+                                <span class="radio-content" role="radio" aria-checked="false" tabindex="0">
+                                    <span class="radio-icon" aria-hidden="true">😊</span>
+                                    <span class="radio-label">Casual</span>
+                                    <span class="radio-description">Cercano y amigable</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="tone" value="elegante" />
+                                <span class="radio-content" role="radio" aria-checked="false" tabindex="0">
+                                    <span class="radio-icon" aria-hidden="true">✨</span>
+                                    <span class="radio-label">Elegante</span>
+                                    <span class="radio-description">Sofisticado y exclusivo</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="tone" value="energetico" />
+                                <span class="radio-content" role="radio" aria-checked="false" tabindex="0">
+                                    <span class="radio-icon" aria-hidden="true">⚡</span>
+                                    <span class="radio-label">Energético</span>
+                                    <span class="radio-description">Dinámico y motivador</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PASO 2: DISEÑO VISUAL -->
+                <section class="form-section" aria-labelledby="step2-title">
+                    <div class="section-header">
+                        <h2 id="step2-title">🎨 Paso 2: Diseño Visual</h2>
+                        <p class="section-description">Define la identidad visual del sitio</p>
+                    </div>
+
+                    <!-- Paleta de colores -->
+                    <div class="form-group">
+                        <label>Paleta de colores</label>
+                        <p class="helper-text">Elige una plantilla o personaliza tus colores</p>
+
+                        <div class="color-palettes">
+                            <div class="palette-card" data-palette="elegante" tabindex="0" role="button" aria-label="Paleta elegante">
+                                <div class="palette-preview">
+                                    <span style="background: #2C2C2C;"></span>
+                                    <span style="background: #D4AF37;"></span>
+                                    <span style="background: #FAFAFA;"></span>
+                                    <span style="background: #333333;"></span>
+                                </div>
+                                <p class="palette-name">Elegante</p>
+                            </div>
+                            <div class="palette-card" data-palette="moderno" tabindex="0" role="button" aria-label="Paleta moderno">
+                                <div class="palette-preview">
+                                    <span style="background: #0066FF;"></span>
+                                    <span style="background: #00D9FF;"></span>
+                                    <span style="background: #FFFFFF;"></span>
+                                    <span style="background: #1a1a1a;"></span>
+                                </div>
+                                <p class="palette-name">Moderno</p>
+                            </div>
+                            <div class="palette-card" data-palette="natural" tabindex="0" role="button" aria-label="Paleta natural">
+                                <div class="palette-preview">
+                                    <span style="background: #2D5016;"></span>
+                                    <span style="background: #8BC34A;"></span>
+                                    <span style="background: #F1F8E9;"></span>
+                                    <span style="background: #1B5E20;"></span>
+                                </div>
+                                <p class="palette-name">Natural</p>
+                            </div>
+                            <div class="palette-card" data-palette="energetico" tabindex="0" role="button" aria-label="Paleta energético">
+                                <div class="palette-preview">
+                                    <span style="background: #FF6B35;"></span>
+                                    <span style="background: #004E89;"></span>
+                                    <span style="background: #FFFFFF;"></span>
+                                    <span style="background: #1a1a1a;"></span>
+                                </div>
+                                <p class="palette-name">Energético</p>
+                            </div>
+                            <div class="palette-card" data-palette="minimalista" tabindex="0" role="button" aria-label="Paleta minimalista">
+                                <div class="palette-preview">
+                                    <span style="background: #000000;"></span>
+                                    <span style="background: #FFFFFF;"></span>
+                                    <span style="background: #F5F5F5;"></span>
+                                    <span style="background: #1a1a1a;"></span>
+                                </div>
+                                <p class="palette-name">Minimalista</p>
+                            </div>
+                            <div class="palette-card" data-palette="lujoso" tabindex="0" role="button" aria-label="Paleta lujoso">
+                                <div class="palette-preview">
+                                    <span style="background: #1a1a1a;"></span>
+                                    <span style="background: #C9A961;"></span>
+                                    <span style="background: #FFFFFF;"></span>
+                                    <span style="background: #2C2C2C;"></span>
+                                </div>
+                                <p class="palette-name">Lujoso</p>
+                            </div>
+                            <div class="palette-card" data-palette="fresco" tabindex="0" role="button" aria-label="Paleta fresco">
+                                <div class="palette-preview">
+                                    <span style="background: #00BCD4;"></span>
+                                    <span style="background: #FF5722;"></span>
+                                    <span style="background: #FFFFFF;"></span>
+                                    <span style="background: #263238;"></span>
+                                </div>
+                                <p class="palette-name">Fresco</p>
+                            </div>
+                            <div class="palette-card" data-palette="corporativo" tabindex="0" role="button" aria-label="Paleta corporativo">
+                                <div class="palette-preview">
+                                    <span style="background: #1E3A8A;"></span>
+                                    <span style="background: #3B82F6;"></span>
+                                    <span style="background: #F8FAFC;"></span>
+                                    <span style="background: #0F172A;"></span>
+                                </div>
+                                <p class="palette-name">Corporativo</p>
+                            </div>
+                        </div>
+
+                        <!-- Colores personalizados -->
+                        <div class="custom-colors">
+                            <h4>O personaliza tus colores:</h4>
+                            <div class="color-inputs">
+                                <div class="color-input-group">
+                                    <label for="colorPrimary">Principal</label>
+                                    <input type="color" id="colorPrimary" value="#2C2C2C" />
+                                    <input type="text" id="colorPrimaryHex" value="#2C2C2C" readonly aria-readonly="true" />
+                                </div>
+                                <div class="color-input-group">
+                                    <label for="colorAccent">Acento</label>
+                                    <input type="color" id="colorAccent" value="#D4AF37" />
+                                    <input type="text" id="colorAccentHex" value="#D4AF37" readonly aria-readonly="true" />
+                                </div>
+                                <div class="color-input-group">
+                                    <label for="colorBackground">Fondo</label>
+                                    <input type="color" id="colorBackground" value="#FAFAFA" />
+                                    <input type="text" id="colorBackgroundHex" value="#FAFAFA" readonly aria-readonly="true" />
+                                </div>
+                                <div class="color-input-group">
+                                    <label for="colorText">Texto</label>
+                                    <input type="color" id="colorText" value="#333333" />
+                                    <input type="text" id="colorTextHex" value="#333333" readonly aria-readonly="true" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tipografías -->
+                    <div class="form-group">
+                        <label>Tipografías</label>
+                        <div class="typography-section">
+                            <div class="typography-group">
+                                <label for="fontTitle">Fuente para títulos</label>
+                                <select id="fontTitle">
+                                    <optgroup label="Serif (clásico, elegante)">
+                                        <option value="Playfair Display">Playfair Display</option>
+                                        <option value="Cormorant Garamond">Cormorant Garamond</option>
+                                        <option value="Crimson Text">Crimson Text</option>
+                                        <option value="Merriweather">Merriweather</option>
+                                    </optgroup>
+                                    <optgroup label="Sans-serif (moderno, limpio)">
+                                        <option value="Montserrat" selected>Montserrat</option>
+                                        <option value="Poppins">Poppins</option>
+                                        <option value="Inter">Inter</option>
+                                        <option value="Raleway">Raleway</option>
+                                    </optgroup>
+                                    <optgroup label="Display (impactante, creativo)">
+                                        <option value="Bebas Neue">Bebas Neue</option>
+                                        <option value="Oswald">Oswald</option>
+                                        <option value="Righteous">Righteous</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <div class="typography-group">
+                                <label for="fontBody">Fuente para textos</label>
+                                <select id="fontBody">
+                                    <option value="Inter" selected>Inter</option>
+                                    <option value="Open Sans">Open Sans</option>
+                                    <option value="Raleway">Raleway</option>
+                                    <option value="Lato">Lato</option>
+                                    <option value="Nunito">Nunito</option>
+                                    <option value="Roboto">Roboto</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="typography-preview">
+                            <p class="preview-title" id="previewTitle">Este es tu título principal</p>
+                            <p class="preview-body" id="previewBody">Y este es un párrafo de ejemplo con el texto del cuerpo. Así se verá el contenido general de tu sitio web.</p>
+                        </div>
+                    </div>
+
+                    <!-- Estilo visual -->
+                    <div class="form-group" role="radiogroup" aria-label="Estilo visual general">
+                        <label>Estilo visual general</label>
+                        <div class="style-cards">
+                            <label class="style-card">
+                                <input type="radio" name="visualStyle" value="profesional" checked />
+                                <div class="style-content" role="radio" aria-checked="true" tabindex="0">
+                                    <div class="style-icon" aria-hidden="true">💼</div>
+                                    <h4>Profesional</h4>
+                                    <ul>
+                                        <li>Limpio y ordenado</li>
+                                        <li>Formal pero accesible</li>
+                                        <li>Estructura clara</li>
+                                    </ul>
+                                </div>
+                            </label>
+                            <label class="style-card">
+                                <input type="radio" name="visualStyle" value="creativo" />
+                                <div class="style-content" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="style-icon" aria-hidden="true">🎨</div>
+                                    <h4>Creativo</h4>
+                                    <ul>
+                                        <li>Colores vibrantes</li>
+                                        <li>Diseño atrevido</li>
+                                        <li>Layouts únicos</li>
+                                    </ul>
+                                </div>
+                            </label>
+                            <label class="style-card">
+                                <input type="radio" name="visualStyle" value="minimalista" />
+                                <div class="style-content" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="style-icon" aria-hidden="true">⚪</div>
+                                    <h4>Minimalista</h4>
+                                    <ul>
+                                        <li>Mucho espacio blanco</li>
+                                        <li>Enfoque en contenido</li>
+                                        <li>Simplicidad elegante</li>
+                                    </ul>
+                                </div>
+                            </label>
+                            <label class="style-card">
+                                <input type="radio" name="visualStyle" value="energetico" />
+                                <div class="style-content" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="style-icon" aria-hidden="true">⚡</div>
+                                    <h4>Energético</h4>
+                                    <ul>
+                                        <li>Gradientes y efectos</li>
+                                        <li>Dinámico y moderno</li>
+                                        <li>Animaciones activas</li>
+                                    </ul>
+                                </div>
+                            </label>
+                            <label class="style-card">
+                                <input type="radio" name="visualStyle" value="elegante" />
+                                <div class="style-content" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="style-icon" aria-hidden="true">✨</div>
+                                    <h4>Elegante</h4>
+                                    <ul>
+                                        <li>Serif y dorados</li>
+                                        <li>Sofisticado y lujoso</li>
+                                        <li>Detalles refinados</li>
+                                    </ul>
+                                </div>
+                            </label>
+                            <label class="style-card">
+                                <input type="radio" name="visualStyle" value="natural" />
+                                <div class="style-content" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="style-icon" aria-hidden="true">🌿</div>
+                                    <h4>Natural</h4>
+                                    <ul>
+                                        <li>Colores tierra</li>
+                                        <li>Formas orgánicas</li>
+                                        <li>Cálido y acogedor</li>
+                                    </ul>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Layout del Hero -->
+                    <div class="form-group" role="radiogroup" aria-label="Diseño del Hero">
+                        <label>Diseño del Hero (sección principal)</label>
+                        <div class="hero-layouts">
+                            <label class="hero-card">
+                                <input type="radio" name="heroLayout" value="centrado" checked />
+                                <div class="hero-preview" role="radio" aria-checked="true" tabindex="0">
+                                    <div class="hero-mockup centered">
+                                        <div class="hero-text">Texto</div>
+                                    </div>
+                                </div>
+                                <p>Centrado</p>
+                            </label>
+                            <label class="hero-card">
+                                <input type="radio" name="heroLayout" value="split" />
+                                <div class="hero-preview" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="hero-mockup split">
+                                        <div class="hero-text">Texto</div>
+                                        <div class="hero-image"></div>
+                                    </div>
+                                </div>
+                                <p>Split 50/50</p>
+                            </label>
+                            <label class="hero-card">
+                                <input type="radio" name="heroLayout" value="diagonal" />
+                                <div class="hero-preview" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="hero-mockup diagonal">
+                                        <div class="hero-text">Texto</div>
+                                    </div>
+                                </div>
+                                <p>Diagonal</p>
+                            </label>
+                            <label class="hero-card">
+                                <input type="radio" name="heroLayout" value="fullwidth" />
+                                <div class="hero-preview" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="hero-mockup fullwidth">
+                                        <div class="hero-text">Texto</div>
+                                    </div>
+                                </div>
+                                <p>Full Width</p>
+                            </label>
+                            <label class="hero-card">
+                                <input type="radio" name="heroLayout" value="overlay" />
+                                <div class="hero-preview" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="hero-mockup overlay">
+                                        <div class="hero-text">Texto</div>
+                                    </div>
+                                </div>
+                                <p>Overlay</p>
+                            </label>
+                            <label class="hero-card">
+                                <input type="radio" name="heroLayout" value="video" />
+                                <div class="hero-preview" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="hero-mockup video">
+                                        <div class="hero-text">VIDEO</div>
+                                    </div>
+                                </div>
+                                <p>Con video</p>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Grid de servicios -->
+                    <div class="form-group" role="radiogroup" aria-label="Layout de servicios">
+                        <label>Layout de servicios</label>
+                        <div class="service-layouts">
+                            <label class="layout-card">
+                                <input type="radio" name="serviceLayout" value="grid3" checked />
+                                <div class="layout-preview" role="radio" aria-checked="true" tabindex="0">
+                                    <div class="layout-mockup grid3">
+                                        <div></div><div></div><div></div>
+                                    </div>
+                                </div>
+                                <p>Grid 3 columnas</p>
+                            </label>
+                            <label class="layout-card">
+                                <input type="radio" name="serviceLayout" value="grid2" />
+                                <div class="layout-preview" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="layout-mockup grid2">
+                                        <div></div><div></div>
+                                    </div>
+                                </div>
+                                <p>Grid 2 columnas</p>
+                            </label>
+                            <label class="layout-card">
+                                <input type="radio" name="serviceLayout" value="lista" />
+                                <div class="layout-preview" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="layout-mockup lista">
+                                        <div></div>
+                                    </div>
+                                </div>
+                                <p>Lista vertical</p>
+                            </label>
+                            <label class="layout-card">
+                                <input type="radio" name="serviceLayout" value="carrusel" />
+                                <div class="layout-preview" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="layout-mockup carrusel">
+                                        <div></div>
+                                    </div>
+                                </div>
+                                <p>Carrusel</p>
+                            </label>
+                            <label class="layout-card">
+                                <input type="radio" name="serviceLayout" value="cards" />
+                                <div class="layout-preview" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="layout-mockup cards">
+                                        <div></div>
+                                    </div>
+                                </div>
+                                <p>Cards grandes</p>
+                            </label>
+                            <label class="layout-card">
+                                <input type="radio" name="serviceLayout" value="masonry" />
+                                <div class="layout-preview" role="radio" aria-checked="false" tabindex="0">
+                                    <div class="layout-mockup masonry">
+                                        <div></div><div></div>
+                                    </div>
+                                </div>
+                                <p>Masonry</p>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PASO 3: SECCIONES -->
+                <section class="form-section" aria-labelledby="step3-title">
+                    <div class="section-header">
+                        <h2 id="step3-title">📐 Paso 3: Estructura del Sitio</h2>
+                        <p class="section-description">Selecciona las secciones que incluirá la web</p>
+                    </div>
+
+                    <div class="sections-checklist" role="group" aria-label="Secciones a incluir">
+                        <div class="section-category">
+                            <h4>Esenciales (siempre incluidas)</h4>
+                            <label class="checkbox-item disabled">
+                                <input type="checkbox" checked disabled />
+                                <span>Hero (imagen + título principal)</span>
+                            </label>
+                            <label class="checkbox-item disabled">
+                                <input type="checkbox" checked disabled />
+                                <span>Servicios</span>
+                            </label>
+                            <label class="checkbox-item disabled">
+                                <input type="checkbox" checked disabled />
+                                <span>Contacto</span>
+                            </label>
+                            <label class="checkbox-item disabled">
+                                <input type="checkbox" checked disabled />
+                                <span>Footer</span>
+                            </label>
+                        </div>
+
+                        <div class="section-category">
+                            <h4>Opcionales</h4>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sections" value="about" />
+                                <span>Sobre nosotros / Quiénes somos</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sections" value="gallery" checked />
+                                <span>Galería de trabajos / Portfolio</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sections" value="testimonials" />
+                                <span>Testimonios / Reseñas</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sections" value="team" />
+                                <span>Equipo / Staff</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sections" value="pricing" />
+                                <span>Precios / Tarifas</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sections" value="faq" />
+                                <span>Preguntas frecuentes (FAQ)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sections" value="booking" />
+                                <span>Sistema de reservas</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sections" value="map" />
+                                <span>Cómo llegar (Mapa + CTA)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="sections" value="blog" />
+                                <span>Blog / Noticias</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PASO 4: CONTACTO -->
+                <section class="form-section" aria-labelledby="step4-title">
+                    <div class="section-header">
+                        <h2 id="step4-title">📞 Paso 4: Información de Contacto</h2>
+                        <p class="section-description">Datos para que los clientes puedan contactar</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp (con código de país) *</label>
+                            <input type="tel" id="whatsapp" placeholder="+34 612 345 678" required inputmode="tel" autocomplete="tel" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="info@negocio.com" autocomplete="email" />
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="address">Dirección</label>
+                            <input type="text" id="address" placeholder="Calle Ejemplo 123, Barcelona" autocomplete="street-address" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="schedule">Horario</label>
+                            <input type="text" id="schedule" placeholder="Lun-Sáb: 10:00-20:00" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="instagram">Instagram</label>
+                            <input type="text" id="instagram" placeholder="@tunegocio" autocomplete="social-profile" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="facebook">Facebook</label>
+                            <input type="text" id="facebook" placeholder="facebook.com/tunegocio" autocomplete="social-profile" />
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Botón Submit -->
+                <div class="form-actions">
+                    <button type="submit" class="generate-btn" id="generateBtn">🚀 Generar Web</button>
+                </div>
+            </form>
+
+            <!-- Resultado -->
+            <div id="resultSection" class="result-section" style="display: none;" aria-live="polite">
+                <div class="result-header">
+                    <h2>✅ Tu web está lista</h2>
+                    <p>Copia los prompts y úsalo en orden: ChatGPT → Claude → Cursor</p>
+                </div>
+
+                <!-- Prompt ChatGPT -->
+                <div class="prompt-card">
+                    <div class="prompt-header">
+                        <h3>1️⃣ Prompt para ChatGPT</h3>
+                        <div class="prompt-actions">
+                            <button type="button" class="copy-btn" data-target="promptChatGPT">📋 Copiar</button>
+                            <button type="button" class="download-btn" data-target="promptChatGPT" data-filename="prompt-chatgpt.txt">📥 Descargar</button>
+                        </div>
+                    </div>
+                    <div class="prompt-content"><pre id="promptChatGPT"></pre></div>
+                </div>
+
+                <!-- Prompt Claude -->
+                <div class="prompt-card">
+                    <div class="prompt-header">
+                        <h3>2️⃣ Prompt para Claude</h3>
+                        <div class="prompt-actions">
+                            <button type="button" class="copy-btn" data-target="promptClaude">📋 Copiar</button>
+                            <button type="button" class="download-btn" data-target="promptClaude" data-filename="prompt-claude.txt">📥 Descargar</button>
+                        </div>
+                    </div>
+                    <div class="prompt-content"><pre id="promptClaude"></pre></div>
+                </div>
+
+                <!-- Prompt Cursor -->
+                <div class="prompt-card">
+                    <div class="prompt-header">
+                        <h3>3️⃣ Prompt para Cursor</h3>
+                        <div class="prompt-actions">
+                            <button type="button" class="copy-btn" data-target="promptCursor">📋 Copiar</button>
+                            <button type="button" class="download-btn" data-target="promptCursor" data-filename="prompt-cursor.txt">📥 Descargar</button>
+                        </div>
+                    </div>
+                    <div class="prompt-content"><pre id="promptCursor"></pre></div>
+                </div>
+
+                <!-- JSON-LD sugerido -->
+                <div class="prompt-card">
+                    <div class="prompt-header">
+                        <h3>📎 Snippet JSON-LD (Schema LocalBusiness)</h3>
+                        <div class="prompt-actions">
+                            <button type="button" class="copy-btn" data-target="snippetJsonLd">📋 Copiar</button>
+                            <button type="button" class="download-btn" data-target="snippetJsonLd" data-filename="schema-localbusiness.json">📥 Descargar</button>
+                        </div>
+                    </div>
+                    <div class="prompt-content"><pre id="snippetJsonLd"></pre></div>
+                </div>
+
+                <!-- Botón descargar todo -->
+                <div class="result-actions">
+                    <button type="button" id="downloadAllBtn" class="primary-btn">📦 Descargar todos los prompts</button>
+                    <button type="button" id="createNewBtn" class="secondary-btn">⬅️ Crear otra web</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Made with 🔥 by CodeTix | 2025</p>
+        </div>
+    </footer>
+
+    <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+        /* ================================
+           CODETIX WEB GENERATOR - LOGIC (mejorado)
+           ================================ */
+
+        // Toast simple (sustituye alert)
+        function toast(msg){
+            const t=document.createElement('div');
+            t.className='toast'; t.textContent=msg; document.body.appendChild(t);
+            requestAnimationFrame(()=>t.classList.add('show'));
+            setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>t.remove(),250); }, 2200);
+        }
+
+        // Paletas predefinidas
+        const colorPalettes = {
+            elegante: { primary:'#2C2C2C', accent:'#D4AF37', background:'#FAFAFA', text:'#333333' },
+            moderno: { primary:'#0066FF', accent:'#00D9FF', background:'#FFFFFF', text:'#1a1a1a' },
+            natural: { primary:'#2D5016', accent:'#8BC34A', background:'#F1F8E9', text:'#1B5E20' },
+            energetico:{ primary:'#FF6B35', accent:'#004E89', background:'#FFFFFF', text:'#1a1a1a' },
+            minimalista:{ primary:'#000000', accent:'#FFFFFF', background:'#F5F5F5', text:'#1a1a1a' },
+            lujoso:   { primary:'#1a1a1a', accent:'#C9A961', background:'#FFFFFF', text:'#2C2C2C' },
+            fresco:   { primary:'#00BCD4', accent:'#FF5722', background:'#FFFFFF', text:'#263238' },
+            corporativo:{ primary:'#1E3A8A', accent:'#3B82F6', background:'#F8FAFC', text:'#0F172A' }
+        };
+
+        // Datos por sector
+        const sectorData = {
+            barberia: { servicios:['Corte clásico','Fade moderno','Afeitado tradicional','Arreglo de barba','Tratamiento capilar'], publicoSugerido:'Hombres 25-45 años, profesionales y urbanos', paleta:'elegante' },
+            gimnasio: { servicios:['Musculación','Clases grupales (HIIT, Spinning)','Entrenamiento personal','Asesoría nutricional','Zona cardio'], publicoSugerido:'Adultos 25-45 años, interesados en fitness y bienestar', paleta:'energetico' },
+            salon:    { servicios:['Corte y peinado','Coloración','Tratamientos capilares','Manicura/Pedicura','Extensiones'], publicoSugerido:'Mujeres 25-50 años, preocupadas por su imagen', paleta:'elegante' },
+            restaurante:{ servicios:['Menú del día','Carta especializada','Menú infantil','Reservas para grupos','Takeaway'], publicoSugerido:'Familias y parejas, 25-60 años, amantes de la buena comida', paleta:'fresco' },
+            cafeteria: { servicios:['Café de especialidad','Repostería artesanal','Desayunos','Brunch','Bebidas frías'], publicoSugerido:'Jóvenes profesionales 20-40 años, freelancers', paleta:'natural' },
+            inmobiliaria:{ servicios:['Venta de propiedades','Alquiler','Gestión integral','Valoraciones','Asesoramiento legal'], publicoSugerido:'Adultos 30-60 años, interesados en comprar o alquilar', paleta:'corporativo' },
+            estudio:  { servicios:['Diseño gráfico','Branding','Diseño web','Social media','Fotografía'], publicoSugerido:'Emprendedores y empresas que buscan servicios creativos', paleta:'moderno' },
+            yoga:     { servicios:['Clases de yoga','Meditación','Pilates','Talleres','Sesiones privadas'], publicoSugerido:'Adultos 25-55 años, interesados en bienestar y mindfulness', paleta:'natural' },
+            mascotas: { servicios:['Peluquería canina','Baño y corte','Veterinaria','Accesorios','Adiestramiento'], publicoSugerido:'Dueños de mascotas, familias con perros y gatos', paleta:'fresco' }
+        };
+
+        // Autosave
+        const FORM_KEY='codetix.generator.v1';
+        function saveDraft(){ try{ localStorage.setItem(FORM_KEY, JSON.stringify(collectFormData())); }catch(e){} }
+        function restoreDraft(){
+            try{
+                const d=JSON.parse(localStorage.getItem(FORM_KEY)||'null'); if(!d) return;
+                document.getElementById('businessName').value=d.businessName||'';
+                document.getElementById('sector').value=d.sector||'';
+                document.getElementById('location').value=d.location||'';
+                document.getElementById('targetAudience').value=d.targetAudience||'';
+                document.getElementById('tagline').value=d.tagline||'';
+                // Servicios
+                const c=document.getElementById('servicesContainer'); c.innerHTML='';
+                (d.services&&d.services.length?d.services:['Corte clásico']).forEach((s,i)=>{
+                    const el=document.createElement('div'); el.className='service-item';
+                    const safe=(s||'').replace(/"/g,'&quot;');
+                    el.innerHTML=`<input type="text" class="service-input" value="${safe}" required />
+                        <button type="button" class="remove-service-btn" style="display:${i?'block':'none'}">✕</button>`;
+                    c.appendChild(el);
+                    el.querySelector('.remove-service-btn')?.addEventListener('click',()=>{ el.remove(); updateRemoveButtons(); saveDraft(); });
+                });
+                // Tono y estilos
+                if(d.tone){ document.querySelector(`input[name="tone"][value="${d.tone}"]`)?.click(); }
+                if(d.visualStyle){ document.querySelector(`input[name="visualStyle"][value="${d.visualStyle}"]`)?.click(); }
+            }catch(e){}
+        }
+
+        document.addEventListener('DOMContentLoaded', function(){
+            initializePaletteSelector();
+            initializeColorPickers();
+            initializeTypographyPreview();
+            initializeServiceManager();
+            initializeSectorAutoFill();
+            initializeFormSubmit();
+            initializeAISuggestions();
+            initializeAccessibleRadios();
+            restoreDraft();
+        });
+        document.addEventListener('input', e=>{ if(e.target.closest('#webGeneratorForm')) saveDraft(); });
+
+        // Paletas
+        function initializePaletteSelector(){
+            const paletteCards=document.querySelectorAll('.palette-card');
+            function activate(card){
+                paletteCards.forEach(c=>c.classList.remove('active'));
+                card.classList.add('active');
+                const paletteName=card.dataset.palette; const colors=colorPalettes[paletteName];
+                document.getElementById('colorPrimary').value=colors.primary;
+                document.getElementById('colorPrimaryHex').value=colors.primary;
+                document.getElementById('colorAccent').value=colors.accent;
+                document.getElementById('colorAccentHex').value=colors.accent;
+                document.getElementById('colorBackground').value=colors.background;
+                document.getElementById('colorBackgroundHex').value=colors.background;
+                document.getElementById('colorText').value=colors.text;
+                document.getElementById('colorTextHex').value=colors.text;
+                saveDraft();
+            }
+            paletteCards.forEach(card=>{
+                card.addEventListener('click',()=>activate(card));
+                card.addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); activate(card); } });
+            });
+            paletteCards[0]?.click();
+        }
+
+        // Color pickers
+        function initializeColorPickers(){
+            const ci=[{picker:'colorPrimary',hex:'colorPrimaryHex'},{picker:'colorAccent',hex:'colorAccentHex'},{picker:'colorBackground',hex:'colorBackgroundHex'},{picker:'colorText',hex:'colorTextHex'}];
+            ci.forEach(i=>{
+                const picker=document.getElementById(i.picker); const hexInput=document.getElementById(i.hex);
+                picker.addEventListener('input',function(){ hexInput.value=this.value; document.querySelectorAll('.palette-card').forEach(c=>c.classList.remove('active')); saveDraft(); });
+                hexInput.addEventListener('input',function(){ picker.value=this.value; saveDraft(); });
+            });
+        }
+
+        // Preview tipografía
+        function initializeTypographyPreview(){
+            const fontTitle=document.getElementById('fontTitle');
+            const fontBody=document.getElementById('fontBody');
+            const previewTitle=document.getElementById('previewTitle');
+            const previewBody=document.getElementById('previewBody');
+            fontTitle.addEventListener('change',function(){ previewTitle.style.fontFamily=`'${this.value}', sans-serif`; saveDraft(); });
+            fontBody.addEventListener('change',function(){ previewBody.style.fontFamily=`'${this.value}', sans-serif`; saveDraft(); });
+        }
+
+        // Gestión de servicios
+        function initializeServiceManager(){
+            const addServiceBtn=document.getElementById('addServiceBtn');
+            const servicesContainer=document.getElementById('servicesContainer');
+            addServiceBtn.addEventListener('click',function(){
+                const serviceItem=document.createElement('div'); serviceItem.className='service-item';
+                serviceItem.innerHTML=`<input type="text" class="service-input" placeholder="Ej: Nuevo servicio" required />
+                    <button type="button" class="remove-service-btn">✕</button>`;
+                servicesContainer.appendChild(serviceItem);
+                serviceItem.querySelector('.remove-service-btn').addEventListener('click',function(){ serviceItem.remove(); updateRemoveButtons(); saveDraft(); });
+                updateRemoveButtons(); saveDraft();
+            });
+            function updateRemoveButtons(){
+                const items=servicesContainer.querySelectorAll('.service-item');
+                items.forEach((item, idx)=>{ item.querySelector('.remove-service-btn').style.display = items.length>1 ? 'block':'none'; });
+            }
+            window.updateRemoveButtons=updateRemoveButtons; // para usos internos
+        }
+
+        // Accesibilidad: sincroniza aria-checked en radios estilizados
+        function initializeAccessibleRadios(){
+            document.querySelectorAll('input[type="radio"]').forEach(r=>{
+                r.addEventListener('change',()=>{
+                    const name=r.name;
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(el=>{
+                        const content=el.nextElementSibling; if(content && content.getAttribute('role')==='radio'){
+                            content.setAttribute('aria-checked', String(el.checked));
+                        } else if(content && content.classList.contains('hero-preview')){
+                            content.setAttribute('aria-checked', String(el.checked));
+                        }
+                    });
+                });
+            });
+        }
+
+        // Auto-fill por sector
+        function initializeSectorAutoFill(){
+            const sectorSelect=document.getElementById('sector');
+            sectorSelect.addEventListener('change',function(){
+                const sector=this.value; if(sector && sectorData[sector]){
+                    const data=sectorData[sector];
+                    if(data.publicoSugerido){ document.getElementById('targetAudience').value=data.publicoSugerido; }
+                    if(data.paleta){ const paletteCard=document.querySelector(`[data-palette="${data.paleta}"]`); if(paletteCard) paletteCard.click(); }
+                    saveDraft();
+                }
+            });
+        }
+
+        // Sugerencias con "IA" (placeholders mejorados con toast)
+        function initializeAISuggestions(){
+            const aiButtons=document.querySelectorAll('.ai-suggest-btn');
+            aiButtons.forEach(btn=>{
+                btn.addEventListener('click',function(){
+                    const field=this.dataset.field; const sector=document.getElementById('sector').value;
+                    if(field==='services' && sector && sectorData[sector]){
+                        const servicios=sectorData[sector].servicios; const container=document.getElementById('servicesContainer');
+                        container.innerHTML='';
+                        servicios.forEach((servicio, index)=>{
+                            const item=document.createElement('div'); item.className='service-item';
+                            item.innerHTML=`<input type="text" class="service-input" value="${servicio}" required />
+                                <button type="button" class="remove-service-btn" style="display:${index===0?'none':'block'}">✕</button>`;
+                            container.appendChild(item);
+                            item.querySelector('.remove-service-btn').addEventListener('click',()=>{ item.remove(); });
+                        });
+                        toast('✅ Servicios sugeridos añadidos basados en el sector seleccionado');
+                        saveDraft();
+                    } else if(field==='businessName'){
+                        toast('💡 Sugerencia de nombres (próximamente). Pistas: corto, memorable, refleja el sector.');
+                    } else if(field==='tagline'){
+                        toast('💡 Sugerencia de eslóganes (próximamente). Pistas: 5-8 palabras, valor único, emocional.');
+                    } else if(field==='targetAudience'){
+                        const s=document.getElementById('sector').value;
+                        if(s && sectorData[s]){ document.getElementById('targetAudience').value=sectorData[s].publicoSugerido; toast('✅ Público objetivo sugerido según sector'); saveDraft(); }
+                        else { toast('Primero selecciona un sector'); }
+                    } else { toast('💡 Integración con API de ChatGPT: próximamente.'); }
+                });
+            });
+        }
+
+        // Normalizar WhatsApp + link builder
+        function normalizePhoneForWa(raw){ const digits=(raw||'').replace(/[^\d]/g,''); return digits.startsWith('34')?digits:`34${digits}`; }
+        function buildWaLink(phone,text){ return `https://wa.me/${normalizePhoneForWa(phone)}?text=${encodeURIComponent(text||'Hola 👋')}`; }
+
+        // Submit del formulario
+        function initializeFormSubmit(){
+            const form=document.getElementById('webGeneratorForm');
+            const generateBtn=document.getElementById('generateBtn');
+            form.addEventListener('submit',function(e){
+                e.preventDefault();
+                generateBtn.classList.add('button--loading');
+
+                const formData=collectFormData();
+                // Validación mínima
+                if(!formData.businessName || !formData.sector || !formData.location || !formData.targetAudience || !formData.contact.whatsapp){
+                    toast('❗ Completa los campos obligatorios (*).');
+                    generateBtn.classList.remove('button--loading');
+                    return;
+                }
+                if(!/^\+?\d[\d\s-]{6,}$/.test(formData.contact.whatsapp)){
+                    toast('📱 Revisa el WhatsApp (incluye código de país).');
+                    generateBtn.classList.remove('button--loading');
+                    return;
+                }
+
+                const prompts=generatePrompts(formData);
+                displayResults(prompts, formData);
+                document.getElementById('resultSection').scrollIntoView({ behavior:'smooth' });
+                toast('✅ Contenido generado');
+                generateBtn.classList.remove('button--loading');
+            });
+        }
+
+        // Recopilar datos
+        function collectFormData(){
+            const businessName=document.getElementById('businessName').value.trim();
+            const sector=document.getElementById('sector').value; const sectorText=document.querySelector('#sector option:checked')?.textContent||'';
+            const location=document.getElementById('location').value.trim();
+            const targetAudience=document.getElementById('targetAudience').value.trim();
+            const tagline=document.getElementById('tagline').value.trim();
+            const serviceInputs=document.querySelectorAll('.service-input');
+            const services=Array.from(serviceInputs).map(i=>i.value.trim()).filter(Boolean);
+            const tone=document.querySelector('input[name="tone"]:checked').value;
+            const colors={ primary:document.getElementById('colorPrimary').value, accent:document.getElementById('colorAccent').value, background:document.getElementById('colorBackground').value, text:document.getElementById('colorText').value };
+            const fonts={ title:document.getElementById('fontTitle').value, body:document.getElementById('fontBody').value };
+            const visualStyle=document.querySelector('input[name="visualStyle"]:checked').value;
+            const heroLayout=document.querySelector('input[name="heroLayout"]:checked').value;
+            const serviceLayout=document.querySelector('input[name="serviceLayout"]:checked').value;
+            const sectionsCheckboxes=document.querySelectorAll('input[name="sections"]:checked');
+            const sections=Array.from(sectionsCheckboxes).map(cb=>cb.value);
+            const contact={
+                whatsapp: document.getElementById('whatsapp').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                address: document.getElementById('address').value.trim(),
+                schedule: document.getElementById('schedule').value.trim(),
+                instagram: document.getElementById('instagram').value.trim(),
+                facebook: document.getElementById('facebook').value.trim()
+            };
+            return { businessName, sector, sectorText, location, targetAudience, tagline, services, tone, colors, fonts, visualStyle, heroLayout, serviceLayout, sections, contact };
+        }
+
+        // Generar prompts
+        function generatePrompts(data){ return { chatgpt: generateChatGPTPrompt(data), claude: generateClaudePrompt(data), cursor: generateCursorPrompt(data) }; }
+
+        function generateChatGPTPrompt(data){
+            const toneDescriptions={
+                profesional:'Profesional pero cercano, que transmita confianza y calidad',
+                casual:'Casual y amigable, cercano y conversacional',
+                elegante:'Elegante y sofisticado, aspiracional sin ser pretencioso',
+                energetico:'Energético y motivador, dinámico e inspirador'
+            };
+            return `Eres un copywriter experto en negocios locales. Necesito contenido persuasivo para una landing page.
+
+INFORMACIÓN DEL NEGOCIO:
+- Nombre: ${data.businessName}
+- Sector: ${data.sectorText}
+- Ubicación: ${data.location}
+- Público objetivo: ${data.targetAudience}
+${data.tagline ? `- Eslogan actual: ${data.tagline}` : ''}
+- Servicios principales: ${data.services.join(', ')}
+
+NECESITO QUE ME PROPORCIONES:
+
+1. HERO SECTION:
+   - Título principal (máximo 8 palabras, impactante)
+   - Subtítulo (una frase que explique el valor diferencial)
+   - Texto del botón CTA
+
+2. SECCIÓN SERVICIOS (${data.services.length} servicios):
+Para cada servicio (${data.services.join(', ')}):
+   - Descripción breve y persuasiva (15-20 palabras)
+   - Beneficio clave que aporta
+
+3. SECCIÓN "POR QUÉ ELEGIRNOS" (3 razones):
+   - Título corto y potente
+   - Explicación del beneficio (20 palabras máximo)
+
+4. TESTIMONIOS (2 testimonios ficticios pero realistas):
+   - Nombre y edad
+   - Testimonio breve (25-30 palabras)
+   - Resultado conseguido
+
+5. LLAMADA A ACCIÓN FINAL:
+   - Frase motivadora para contactar/reservar
+
+6. FOOTER:
+   - Texto breve de marca (10 palabras)
+
+TONO: ${toneDescriptions[data.tone]}
+
+FORMATO: Dame todo en texto plano, bien organizado por secciones. Sin formato markdown complejo.`;
+        }
+
+        function generateClaudePrompt(data){
+            const heroLayouts={
+                centrado:'Imagen de fondo full-screen con overlay, título + subtítulo centrados',
+                split:'Split 50/50: Lado izquierdo con texto, lado derecho con imagen',
+                diagonal:'Diseño diagonal con texto en una esquina',
+                fullwidth:'Full width con texto ocupando 60% del ancho',
+                overlay:'Overlay oscuro semitransparente sobre imagen',
+                video:'Video de fondo con overlay y texto centrado'
+            };
+            const serviceLayouts={
+                grid3:'Grid de 3 columnas responsive',
+                grid2:'Grid de 2 columnas responsive',
+                lista:'Lista vertical con separadores',
+                carrusel:'Carrusel/slider horizontal',
+                cards:'Cards grandes con hover',
+                masonry:'Layout masonry'
+            };
+            let sectionsText='Hero, Servicios, Contacto, Footer';
+            if(data.sections.includes('about')) sectionsText+=', Sobre nosotros';
+            if(data.sections.includes('gallery')) sectionsText+=', Galería';
+            if(data.sections.includes('testimonials')) sectionsText+=', Testimonios';
+            if(data.sections.includes('team')) sectionsText+=', Equipo';
+            if(data.sections.includes('pricing')) sectionsText+=', Precios';
+            if(data.sections.includes('faq')) sectionsText+=', FAQ';
+            if(data.sections.includes('booking')) sectionsText+=', Reservas';
+            if(data.sections.includes('map')) sectionsText+=', Mapa';
+            if(data.sections.includes('blog')) sectionsText+=', Blog';
+            const waCta = buildWaLink(data.contact.whatsapp, `Hola ${data.businessName} 👋, quiero reservar.`);
+            return `Necesito que crees una landing page profesional completa. Código HTML5, CSS3 y JavaScript vanilla limpio.
+
+NEGOCIO:
+Nombre: ${data.businessName}
+Sector: ${data.sectorText}
+Ubicación: ${data.location}
+
+CONTENIDO:
+[AQUÍ PEGAS TODO LO QUE TE DIO ChatGPT]
+
+PALETA:
+- Principal: ${data.colors.primary}
+- Acento: ${data.colors.accent}
+- Fondo: ${data.colors.background}
+- Texto: ${data.colors.text}
+
+TIPOGRAFÍAS:
+- Títulos: ${data.fonts.title}
+- Textos: ${data.fonts.body}
+
+ESTILO VISUAL: ${data.visualStyle}
+
+ESTRUCTURA:
+
+1. HEADER con sticky navigation
+
+2. HERO:
+   - ${heroLayouts[data.heroLayout]}
+   - Título + subtítulo + CTA
+
+3. SERVICIOS:
+   - ${serviceLayouts[data.serviceLayout]}
+   - ${data.services.length} servicios: ${data.services.join(', ')}
+
+SECCIONES: ${sectionsText}
+
+CONTACTO:
+${data.contact.whatsapp ? `- WhatsApp: ${data.contact.whatsapp}` : ''}
+${data.contact.email ? `- Email: ${data.contact.email}` : ''}
+${data.contact.address ? `- Dirección: ${data.contact.address}` : ''}
+${data.contact.schedule ? `- Horario: ${data.contact.schedule}` : ''}
+
+REQUISITOS:
+- Mobile-first responsive
+- Animaciones smooth scroll
+- CSS Grid/Flexbox
+- Variables CSS
+- JavaScript modular
+- Botón flotante que use este enlace de WhatsApp: ${waCta}
+
+Dame: index.html, styles.css, script.js separados`;
+        }
+
+        function generateCursorPrompt(data){
+            return `Optimiza este código de ${data.businessName} para producción:
+
+OPTIMIZACIONES:
+
+1. SEO:
+   - Meta tags completos
+   - Description: "${data.businessName} en ${data.location}"
+   - Schema.org markup
+
+2. PERFORMANCE:
+   - Lazy loading imágenes
+   - Minificar CSS/JS
+   - Preconnect fonts
+
+3. ACCESIBILIDAD:
+   - Alt text
+   - WCAG AA
+   - ARIA labels
+
+4. ASSETS:
+   - Favicon
+   - Manifest.json
+
+5. DEPLOY:
+   - _redirects Netlify
+   - .gitignore
+
+Muestra resumen de cambios.`;
+        }
+
+        function generateJsonLd(data){
+            const sameAs = [];
+            if(data.contact.instagram){
+                const ig = data.contact.instagram.replace(/^@/, '');
+                sameAs.push(`https://instagram.com/${ig}`);
+            }
+            if(data.contact.facebook){ sameAs.push(data.contact.facebook.startsWith('http')?data.contact.facebook:`https://${data.contact.facebook}`); }
+            const obj = {
+                "@context":"https://schema.org",
+                "@type":"LocalBusiness",
+                "name": data.businessName,
+                "address": {"@type":"PostalAddress","addressLocality": data.location},
+                "telephone": data.contact.whatsapp,
+                "url": "https://tudominio.com",
+                ...(sameAs.length? {sameAs}: {})
+            };
+            return JSON.stringify(obj, null, 2);
+        }
+
+        // Mostrar resultados
+        function displayResults(prompts, data){
+            const resultSection=document.getElementById('resultSection');
+            resultSection.style.display='block';
+            document.getElementById('promptChatGPT').textContent=prompts.chatgpt;
+            document.getElementById('promptClaude').textContent=prompts.claude;
+            document.getElementById('promptCursor').textContent=prompts.cursor;
+            document.getElementById('snippetJsonLd').textContent=generateJsonLd(data);
+            initializeCopyButtons();
+            initializeDownloadButtons();
+            document.getElementById('createNewBtn').addEventListener('click',function(){ resultSection.style.display='none'; document.getElementById('webGeneratorForm').scrollIntoView({ behavior:'smooth' }); });
+            document.getElementById('downloadAllBtn').addEventListener('click',function(){ downloadAllPrompts(prompts, data); });
+        }
+
+        // Copiar y descargar
+        function initializeCopyButtons(){
+            document.querySelectorAll('.copy-btn').forEach(btn=>{
+                btn.addEventListener('click',function(){
+                    const id=this.dataset.target; const text=document.getElementById(id).textContent;
+                    navigator.clipboard.writeText(text).then(()=>{ const t=this.textContent; this.textContent='✅ Copiado!'; this.classList.add('copied'); setTimeout(()=>{ this.textContent=t; this.classList.remove('copied'); }, 2000); });
+                });
+            });
+        }
+        function initializeDownloadButtons(){
+            document.querySelectorAll('.download-btn').forEach(btn=>{
+                btn.addEventListener('click',function(){
+                    const id=this.dataset.target; const filename=this.dataset.filename; const content=document.getElementById(id).textContent; downloadTextFile(content, filename);
+                });
+            });
+        }
+        function downloadTextFile(content, filename){ const blob=new Blob([content], { type:'text/plain' }); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); }
+        function downloadAllPrompts(prompts, data){
+            setTimeout(()=>downloadTextFile(prompts.chatgpt,'1-prompt-chatgpt.txt'),100);
+            setTimeout(()=>downloadTextFile(prompts.claude,'2-prompt-claude.txt'),300);
+            setTimeout(()=>downloadTextFile(prompts.cursor,'3-prompt-cursor.txt'),500);
+            setTimeout(()=>downloadTextFile(generateJsonLd(data),'4-schema-localbusiness.json'),700);
+            toast('📥 Descargando los archivos en orden…');
+        }
+    </script>
+</body>
+</html>
